@@ -1,0 +1,13 @@
+calcure
+ddgs
+gallery-dl
+internetarchive
+onionsearch
+pdf2docx
+sherlock-project
+spotdl
+svtplay-dl
+twitch-dl
+visidata
+youtube-dl
+yt-dlp

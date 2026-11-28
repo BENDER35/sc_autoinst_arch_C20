@@ -1,0 +1,6 @@
+cargo-cache
+cargo-install-update
+doxx
+pdf-sign
+rustic-reader
+wisodown

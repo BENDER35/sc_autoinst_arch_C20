@@ -1,0 +1,43 @@
+{
+  "generado": "2026-11-28T06:15:00Z",
+  "equipo_origen": {
+    "sistema": "Ubuntu 26.04.1 LTS (Resolute Raccoon)",
+    "kernel": "Linux 7.0.0-44-generic x86_64",
+    "escritorio": "XFCE (XDG_CURRENT_DESKTOP=XFCE)",
+    "usuario": "bender"
+  },
+  "discos_detectados": [
+    { "nombre": "sda", "tamano": "1,8 TB", "modelo": "ST2000DM008-2UB1", "particiones": ["sda1 (1,8 TB)"] },
+    { "nombre": "sdb", "tamano": "931,5 GB", "modelo": "SanDisk SSD PLUS", "particiones": ["sdb1 (1 GB, /boot/efi)", "sdb2 (930,5 GB, /)"] },
+    { "nombre": "sdc", "tamano": "931,5 GB", "modelo": "ST1000DM003-9YN1", "particiones": ["sdc1 (931,5 GB)"] }
+  ],
+  "particion_raiz": {
+    "dispositivo": "/dev/sdb2",
+    "tamano_gb": 914.8,
+    "usados_gb": 580.4,
+    "libres_gb": 287.9,
+    "uso_pct": 67,
+    "sistema_de_archivos": "ext4"
+  },
+  "recuento": {
+    "apt-manual": 521,
+    "flatpak-apps": 54,
+    "snap-apps": 25,
+    "brew-leaves": 14,
+    "pipx-apps": 13,
+    "cargo-bins": 6,
+    "total": 633
+  },
+  "catalogo": {
+    "archivo": "catalog/apps.tsv",
+    "entradas": 346,
+    "backends": ["pacman", "AUR", "Flathub", "pipx", "cargo"],
+    "nota": "Los paquetes base de Debian/Ubuntu, bibliotecas lib*, -dev/-dbg y snaps de sistema se omiten: Arch los cubre de otra forma."
+  },
+  "plan_de_referencia": {
+    "perfil": "user",
+    "a_instalar": 182,
+    "mb_estimados": 6878,
+    "min_free_gb": 5
+  }
+}

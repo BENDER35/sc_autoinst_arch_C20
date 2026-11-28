@@ -1,0 +1,26 @@
+stages:
+  - mirror
+
+# GitLab → GitHub. Los commits creados por el espejo de GitHub llevan
+# [skip mirror], por lo que esta regla evita el bucle infinito.
+mirror_to_github:
+  stage: mirror
+  image: ubuntu:24.04
+  variables:
+    GIT_DEPTH: "1"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_MESSAGE !~ /\[skip mirror\]/'
+  before_script:
+    - export DEBIAN_FRONTEND=noninteractive
+    - apt-get update -qq && apt-get install -y -qq git openssh-client >/dev/null
+    - test -n "$GH_DEPLOY_KEY_B64" || { echo "Falta la variable GH_DEPLOY_KEY_B64"; exit 1; }
+    - install -m 700 -d "$HOME/.ssh"
+    - printf '%s' "$GH_DEPLOY_KEY_B64" | base64 -d > "$HOME/.ssh/id_ed25519"
+    - chmod 600 "$HOME/.ssh/id_ed25519"
+    - ssh-keyscan -H github.com >> "$HOME/.ssh/known_hosts"
+  script:
+    - export SSH_KEY_FILE="$HOME/.ssh/id_ed25519"
+    - export MIRROR_SOURCE="$CI_PROJECT_DIR"
+    - export MIRROR_TARGET="git@github.com:BENDER35/sc_autoinst_arch_C20.git"
+    - export MIRROR_MESSAGE="chore(mirror): sincronización desde GitLab [skip mirror]"
+    - bash scripts/mirror.sh main

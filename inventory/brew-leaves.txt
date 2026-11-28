@@ -1,0 +1,14 @@
+aider
+clamz
+gamdl
+game-music-emu
+hello
+ikea-availability-checker
+ketch
+linecast
+lux
+psutils
+scdl
+starksv/msdl/msdl-cli
+streamrip
+theharvester

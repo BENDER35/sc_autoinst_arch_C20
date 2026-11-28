@@ -1,0 +1,66 @@
+# sc_autoinst_arch_C20
+
+Instalación automática, en **Arch Linux** y **Manjaro**, del software que estaba instalado en este equipo (Ubuntu 26.04 con XFCE). El script es **independiente del entorno de escritorio**: funciona igual con GNOME, KDE Plasma, XFCE, LXQt, i3, sway, Hyprland o sin escritorio.
+
+> **Seguridad:** el script **no formatea, no borra particiones y no instala un sistema base** salvo que se pida explícitamente con `--bootstrap`. Detecta discos, calcula un plan y solo instala paquetes tras confirmación.
+
+## Qué hace
+
+1. **Inventario**: 521 paquetes APT manuales, 54 Flatpaks, 25 snaps, 14 fórmulas Homebrew, 13 herramientas pipx y 6 binarios Cargo, volcados en [`inventory/`](inventory/).
+2. **Traducción**: [`catalog/apps.tsv`](catalog/apps.tsv) mapea cada aplicación a su paquete oficial de Arch, paquete AUR, ID de Flathub, paquete pipx o crate de Cargo. Los componentes exclusivos de Debian/Ubuntu (kernel, `apt`, `lib*`, `*-dev`, snaps base) se omiten a propósito.
+3. **Detección de disco**: enumera discos y particiones con `lsblk`, identifica la partición raíz con `findmnt` y calcula tamaño total, usado y libre con `df -B1`.
+4. **Verificación de viabilidad**: comprueba qué paquetes existen en los repositorios (`pacman -Si`), cuáles requieren AUR y cuáles necesitan Flatpak; descarta duplicados y aplica un presupuesto de espacio (`--min-free-gb`, 5 GB por defecto).
+5. **Instalación**: `pacman -S --noconfirm --needed`, ayudante AUR (yay/paru/trizen/pikaur), `flatpak install flathub`, `pipx` y `cargo install` (estos dos últimos opcionales).
+
+## Inicio rápido
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_arch_C20.git
+cd sc_autoinst_arch_C20
+
+# 1) Solo ver el plan (no instala nada, funciona incluso desde Ubuntu)
+./arch-autoinstall.sh --plan-only --report plan.json
+
+# 2) Simular la instalación
+./arch-autoinstall.sh --dry-run
+
+# 3) Instalar en el sistema actual (Arch/Manjaro)
+sudo ./arch-autoinstall.sh --yes
+
+# 4) Instalar en un Arch ya montado en /mnt
+sudo ./arch-autoinstall.sh --root /mnt --yes
+
+# 5) Arrancar desde cero: base + aplicaciones en /mnt
+sudo ./arch-autoinstall.sh --root /mnt --bootstrap --yes
+```
+
+Opciones principales: `--profile core|user|full|games`, `--min-free-gb N`, `--no-aur`, `--no-flatpak`, `--with-pipx`, `--with-cargo`, `--verbose`. Ver `./arch-autoinstall.sh --help`.
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `arch-autoinstall.sh` | Script principal (Bash, sin dependencias externas además de pacman/lsblk/findmnt/df) |
+| `catalog/apps.tsv` | Catálogo de equivalencias (346 entradas) |
+| `inventory/*.txt` | Inventario original extraído de este equipo |
+| `inventory/summary.json` | Resumen del inventario y del disco detectado |
+| `inventory/generate-inventory.sh` | Regenera el inventario en otro equipo Debian/Ubuntu |
+| `docs/GUIA_ES.md` | Guía didáctica en español |
+| `docs/GUIDE_EN.md` | Guía didáctica en inglés |
+| `docs/GUÍA_AST.md` | Guía didáctica en asturiano (bable) |
+| `scripts/mirror.sh` | Sincronización bidireccional GitHub ↔ GitLab |
+| `.github/workflows/mirror.yml` | GitHub Actions → GitLab |
+| `.gitlab-ci.yml` | GitLab CI → GitHub |
+
+## Réplica automática bidireccional
+
+- **GitHub**: https://github.com/BENDER35/sc_autoinst_arch_C20
+- **GitLab**: https://gitlab.com/BENDER_5000/sc_autoinst_arch_C20
+
+Cada repositorio contiene una **deploy key de solo escritura** del otro. Los workflows clonan el origen, comparan el árbol de archivos y, solo si hay cambios, crean un commit `chore(mirror): ...` y hacen push. Si el contenido ya es idéntico, no hacen nada: así se evita el bucle infinito de espejos.
+
+Para más detalle, consulta la sección «Mirror» de las guías.
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE).

@@ -1,0 +1,6 @@
+*.log
+plan.json
+/tmp/
+*.zip
+.idea/
+.vscode/

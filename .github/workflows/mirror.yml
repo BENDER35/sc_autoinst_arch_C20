@@ -1,0 +1,43 @@
+name: Mirror a GitLab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: GitHub → GitLab
+    # Los commits creados por el espejo de GitLab llevan [skip mirror].
+    if: ${{ !contains(github.event.head_commit.message, '[skip mirror]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurar deploy key de GitLab
+        env:
+          GL_DEPLOY_KEY: ${{ secrets.GL_DEPLOY_KEY }}
+        run: |
+          test -n "$GL_DEPLOY_KEY" || { echo "Falta el secreto GL_DEPLOY_KEY"; exit 1; }
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$GL_DEPLOY_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan -H gitlab.com >> "$HOME/.ssh/known_hosts"
+
+      - name: Sincronizar contenido
+        env:
+          SSH_KEY_FILE: /home/runner/.ssh/id_ed25519
+          MIRROR_SOURCE: ${{ github.workspace }}
+          MIRROR_TARGET: git@gitlab.com:BENDER_5000/sc_autoinst_arch_C20.git
+          MIRROR_MESSAGE: "chore(mirror): sincronización desde GitHub [skip mirror]"
+        run: bash scripts/mirror.sh main

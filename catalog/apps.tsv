@@ -1,0 +1,347 @@
+source	id	arch_pkg	aur_pkg	flatpak_id	pip_pkg	cargo_pkg	category	est_mb	priority	notes
+apt	7zip	p7zip	-	-	-	-	cli	3	1	Archivos 7z
+apt	abiword	abiword	-	-	-	-	office	120	2	Procesador de textos ligero
+apt	adb	android-tools	-	-	-	-	dev	20	1	ADB y fastboot
+apt	aircrack-ng	aircrack-ng	-	-	-	-	sec	8	2	Auditoría Wi-Fi
+apt	alien	-	alien	-	-	-	sys	1	2	Conversión de paquetes Debian
+apt	amule	-	amule	-	-	-	net	12	2	Cliente eMule
+apt	anydesk	-	anydesk-bin	-	-	-	net	25	2	Escritorio remoto propietario
+apt	aria2	aria2	-	-	-	-	net	3	1	Descargador multi protocolo
+apt	arj	-	arj	-	-	-	cli	1	2	Compresor ARJ
+apt	asciidoc	asciidoc	-	-	-	-	docs	5	2	Documentación AsciiDoc
+apt	aspell-es	aspell-es	-	-	-	-	lang	5	1	Corrector castellano
+apt	autoconf	autoconf	-	-	-	-	dev	5	1	Herramientas de compilación
+apt	autofirma	-	autofirma	-	-	-	office	90	2	Firma electrónica FNMT
+apt	automake	automake	-	-	-	-	dev	4	1	Herramientas de compilación
+apt	bc	bc	-	-	-	-	cli	1	1	Calculadora
+apt	bchunk	-	bchunk	-	-	-	media	1	2	Conversión BIN/CUE a ISO
+apt	bindgen	bindgen	-	-	-	-	dev	10	2	Generador de bindings Rust
+apt	bison	bison	-	-	-	-	dev	3	1	Generador de analizadores
+apt	bleachbit	bleachbit	-	-	-	-	sys	6	2	Limpieza del sistema
+apt	bmap-tools	-	bmap-tools	-	-	-	sys	1	2	Flasheo de imágenes
+apt	brasero	brasero	-	-	-	-	media	8	2	Grabación de discos
+apt	brave-browser	-	brave-browser	-	-	-	net	180	1	Navegador Brave
+apt	btop	btop	-	-	-	-	cli	2	1	Monitor de recursos
+apt	btrfs-progs	btrfs-progs	-	-	-	-	sys	3	1	Utilidades Btrfs
+apt	build-essential	base-devel	-	-	-	-	dev	10	0	Toolchain base de Arch
+apt	bully	-	bully	-	-	-	sec	1	3	Auditoría WPS
+apt	bzip2	bzip2	-	-	-	-	cli	1	0	Compresión bzip2
+apt	calibre	calibre	-	-	-	-	office	300	2	Gestor de libros electrónicos
+apt	ccd2iso	-	ccd2iso	-	-	-	media	1	2	Conversión CCD a ISO
+apt	cdrdao	cdrdao	-	-	-	-	media	2	2	Grabación de audio en CD
+apt	cgpt	vboot-utils	-	-	-	-	sys	2	2	Tablas de particiones ChromeOS
+apt	chocolate-doom	chocolate-doom	-	-	-	-	games	5	3	Doom clásico
+apt	cifs-utils	cifs-utils	-	-	-	-	net	1	1	Montaje SMB/CIFS
+apt	clang-19	clang	-	-	-	-	dev	400	2	Compilador Clang
+apt	cloudflare-warp	-	cloudflare-warp-bin	-	-	-	net	20	2	VPN WARP
+apt	cmake	cmake	-	-	-	-	dev	40	1	Generador de builds
+apt	configuradorfnmt	-	configuradorfnmt	-	-	-	office	80	2	Configurador FNMT
+apt	containerd.io	containerd	-	-	-	-	virt	40	2	Contenedores
+apt	cpio	cpio	-	-	-	-	sys	1	0	Archivos cpio
+apt	cpu-x	-	cpu-x	-	-	-	sys	3	2	Información del hardware
+apt	cubic	-	cubic	-	-	-	sys	20	3	Personalizador de imágenes ISO
+apt	curl	curl	-	-	-	-	net	1	0	Cliente HTTP
+apt	debootstrap	-	debootstrap	-	-	-	sys	2	3	Creación de sistemas Debian
+apt	default-jdk-headless	jdk-openjdk	-	-	-	-	dev	250	1	Java JDK
+apt	device-tree-compiler	dtc	-	-	-	-	dev	2	2	Compilador de Device Tree
+apt	dialog	dialog	-	-	-	-	cli	1	1	Diálogos de terminal
+apt	devscripts	-	devscripts	-	-	-	dev	5	3	Herramientas Debian
+apt	discord	-	discord	-	-	-	net	120	1	Chat Discord
+apt	dkms	-	dkms	-	-	-	sys	1	2	Módulos dinámicos del kernel
+apt	docker-buildx-plugin	docker-buildx	-	-	-	-	virt	10	2	Docker Buildx
+apt	docker-ce	docker	-	-	-	-	virt	80	2	Motor Docker
+apt	docker-ce-cli	docker-cli	-	-	-	-	virt	10	2	CLI de Docker
+apt	docker-compose-plugin	docker-compose	-	-	-	-	virt	5	2	Docker Compose
+apt	docker-desktop	-	docker-desktop	-	-	-	virt	500	3	Docker Desktop (AUR)
+apt	doomseeker	-	doomseeker	-	-	-	games	20	3	Lanzador de Doom multiplayer
+apt	dosbox	dosbox-staging	-	-	-	-	games	15	3	Emulador DOS
+apt	dosfstools	dosfstools	-	-	-	-	sys	1	1	Sistemas de archivos FAT
+apt	dotnet-sdk-10.0	-	dotnet-sdk	-	-	-	dev	700	2	SDK de .NET
+apt	droidcam-client	-	droidcam	-	-	-	net	10	2	Cámara por móvil
+apt	dwarves	dwarves	-	-	-	-	dev	5	2	Herramientas DWARF
+apt	e2fsprogs	e2fsprogs	-	-	-	-	sys	5	0	Utilidades ext2/3/4
+apt	eatmydata	eatmydata	-	-	-	-	sys	1	2	Aceleración de instalaciones
+apt	ecwolf	-	ecwolf	-	-	-	games	10	3	Wolfenstein 3D mejorado
+apt	efibootmgr	efibootmgr	-	-	-	-	sys	1	1	Gestión de UEFI
+apt	element-desktop	-	element-desktop	-	-	-	net	100	2	Cliente Matrix
+apt	elinks	elinks	-	-	-	-	net	3	2	Navegador de texto
+apt	espeak-ng	espeak-ng	-	-	-	-	media	5	2	Síntesis de voz
+apt	fail2ban	fail2ban	-	-	-	-	sec	3	1	Bloqueo de IPs
+apt	fakeroot	fakeroot	-	-	-	-	dev	1	1	Construcción de paquetes
+apt	fastfetch	fastfetch	-	-	-	-	cli	2	1	Información del sistema
+apt	fdisk	util-linux	-	-	-	-	sys	1	0	Particionado
+apt	ffmpeg	ffmpeg	-	-	-	-	media	40	1	Audio y vídeo
+apt	filezilla	filezilla	-	-	-	-	net	20	1	Cliente FTP/SFTP
+apt	flashrom	flashrom	-	-	-	-	sys	2	3	Flash de BIOS
+apt	flatpak	flatpak	-	-	-	-	sys	15	1	Gestor de Flatpaks
+apt	flex	flex	-	-	-	-	dev	2	1	Generador de analizadores
+apt	fonts-crosextra-carlito	-	ttf-carlito	-	-	-	theme	2	2	Tipografía Carlito
+apt	fonts-freefont-ttf	freefonts	-	-	-	-	theme	10	2	Tipografías libres
+apt	fonts-noto-color-emoji	noto-fonts-emoji	-	-	-	-	theme	5	1	Emojis Noto
+apt	fonts-unifont	gnu-unifont	-	-	-	-	theme	5	2	Unicode completo
+apt	fonts-wqy-zenhei	wqy-zenhei	-	-	-	-	theme	15	2	Tipografía china
+apt	gawk	gawk	-	-	-	-	cli	2	0	AWK
+apt	gcc	gcc	-	-	-	-	dev	20	0	Compilador GNU
+apt	gcc-arm-none-eabi	-	arm-none-eabi-gcc	-	-	-	dev	300	3	Toolchain ARM embebido
+apt	gh	github-cli	-	-	-	-	dev	20	1	CLI de GitHub
+apt	gimp-help-es	-	gimp-help-es	-	-	-	docs	30	3	Ayuda de GIMP en español
+apt	git	git	-	-	-	-	dev	30	0	Control de versiones
+apt	glab	glab	-	-	-	-	dev	15	1	CLI de GitLab
+apt	gmp-ecm	gmp-ecm	-	-	-	-	sec	2	3	Factorización de números
+apt	gnat	gnat	-	-	-	-	dev	80	2	Compilador Ada
+apt	gnome-boxes	gnome-boxes	-	-	-	-	virt	20	2	Virtualizador GNOME
+apt	gnumeric	gnumeric	-	-	-	-	office	25	2	Hoja de cálculo
+apt	gnupg	gnupg	-	-	-	-	sec	5	0	Firmas y cifrado
+apt	golang-go	go	-	-	-	-	dev	250	1	Lenguaje Go
+apt	google-chrome-stable	-	google-chrome	-	-	-	net	200	1	Navegador Chrome
+apt	google-earth-pro-stable	-	google-earth-pro	-	-	-	net	150	3	Visor de mapas 3D
+apt	gparted	gparted	-	-	-	-	sys	10	1	Editor de particiones
+apt	grim	grim	-	-	-	-	sys	1	2	Capturas en Wayland
+apt	grub-common	grub	-	-	-	-	sys	10	0	Cargador de arranque
+apt	gscan2pdf	-	gscan2pdf	-	-	-	office	10	2	Escaneo a PDF
+apt	gzdoom	gzdoom	-	-	-	-	games	20	3	Doom source port
+apt	hardinfo	-	hardinfo2	-	-	-	sys	8	2	Información del hardware
+apt	htop	htop	-	-	-	-	cli	2	1	Monitor de procesos
+apt	httrack	httrack	-	-	-	-	net	5	2	Copia de sitios web
+apt	hunspell-es	hunspell-es	-	-	-	-	lang	5	1	Corrector castellano
+apt	hw-probe	-	hw-probe	-	-	-	sys	5	3	Base de datos de hardware
+apt	inotify-tools	inotify-tools	-	-	-	-	cli	1	2	Monitor de eventos de archivos
+apt	intltool	intltool	-	-	-	-	dev	2	2	Internacionalización
+apt	joy2key	-	joy2key	-	-	-	games	1	3	Mando a teclado
+apt	jq	jq	-	-	-	-	cli	2	1	Procesador JSON
+apt	k3b	k3b	-	-	-	-	media	30	2	Grabación de discos
+apt	kazam	-	kazam	-	-	-	media	5	2	Grabador de pantalla
+apt	kdeconnect	kdeconnect	-	-	-	-	net	10	1	Integración con móvil
+apt	keepassxc	keepassxc	-	-	-	-	sec	15	1	Gestor de contraseñas
+apt	labwc	labwc	-	-	-	-	sys	3	2	Compositor Wayland
+apt	lhasa	lhasa	-	-	-	-	cli	1	2	Compresores LZH/LHA
+apt	libreoffice-l10n-es	libreoffice-fresh	-	-	-	-	office	400	1	Suite ofimática + español
+apt	librewolf	-	librewolf-bin	-	-	-	net	200	2	Navegador LibreWolf
+apt	lm-sensors	lm_sensors	-	-	-	-	sys	2	1	Sensores de hardware
+apt	lsof	lsof	-	-	-	-	cli	2	1	Archivos abiertos
+apt	lynx	lynx	-	-	-	-	net	3	2	Navegador de texto
+apt	lzop	lzop	-	-	-	-	cli	1	2	Compresión LZO
+apt	make	make	-	-	-	-	dev	1	0	Utilidad make
+apt	mednaffe	-	mednaffe	-	-	-	games	5	3	Frontend de Mednafen
+apt	memtest86+	-	memtest86plus	-	-	-	sys	2	2	Test de memoria RAM
+apt	meson	meson	-	-	-	-	dev	8	1	Sistema de build
+apt	microsoft-edge-stable	-	microsoft-edge	-	-	-	net	180	2	Navegador Edge
+apt	midori	midori	-	-	-	-	net	20	2	Navegador ligero
+apt	mingw-w64	-	mingw-w64-gcc	-	-	-	dev	400	3	Compilador Windows cruzado
+apt	mono-devel	mono	-	-	-	-	dev	150	2	Runtime Mono/.NET
+apt	mtools	mtools	-	-	-	-	sys	2	2	Utilidades DOS
+apt	mupen64plus-qt	-	mupen64plus-qt	-	-	-	games	5	3	Emulador N64
+apt	nala	-	nala	-	-	-	sys	1	3	Frontend de apt (no recomendado en Arch)
+apt	ncdu	ncdu	-	-	-	-	cli	1	1	Uso de disco
+apt	ninja-build	ninja	-	-	-	-	dev	2	1	Sistema de build Ninja
+apt	nsis	nsis	-	-	-	-	dev	5	3	Instaladores Windows
+apt	obs-studio	obs-studio	-	-	-	-	media	60	2	Grabación y streaming
+apt	openarena	-	openarena	-	-	-	games	150	3	Quake 3 arena
+apt	openssh-server	openssh	-	-	-	-	net	5	1	Servidor SSH
+apt	openssl	openssl	-	-	-	-	sec	5	0	Biblioteca TLS
+apt	open-video-downloader	-	open-video-downloader	-	-	-	net	10	2	Descarga de vídeos
+apt	opera-stable	opera	-	-	-	-	net	150	2	Navegador Opera
+apt	packer	-	packer	-	-	-	virt	15	2	Imágenes de máquinas
+apt	packettracer	-	packettracer	-	-	-	net	200	3	Simulador de redes Cisco
+apt	pdftk-java	-	pdftk-java	-	-	-	office	10	2	Manipulación de PDF
+apt	perl	perl	-	-	-	-	dev	20	0	Lenguaje Perl
+apt	pipewire-alsa	pipewire-alsa	-	-	-	-	media	2	1	Compatibilidad ALSA
+apt	pipewire-audio-client-libraries	pipewire-pulse	-	-	-	-	media	2	1	Compatibilidad PulseAudio
+apt	pipx	pipx	-	-	-	-	dev	5	2	Entornos aislados de Python
+apt	pixz	pixz	-	-	-	-	cli	1	2	Compresión paralela
+apt	pkg-config	pkgconf	-	-	-	-	dev	1	1	Metadatos de bibliotecas
+apt	powershell	-	powershell-bin	-	-	-	dev	200	3	PowerShell
+apt	python3	python	-	-	-	-	dev	30	0	Lenguaje Python
+apt	python3-pip	python-pip	-	-	-	-	dev	10	1	Gestor de paquetes Python
+apt	python3-virtualenv	python-virtualenv	-	-	-	-	dev	5	2	Entornos virtuales
+apt	qemu-system	qemu	-	-	-	-	virt	100	2	Emulación de sistemas
+apt	qemu-system-arm	qemu-arch-extra	-	-	-	-	virt	150	3	Emulación de otras arquitecturas
+apt	quickemu	-	quickemu	-	-	-	virt	5	2	VMs rápidas con QEMU
+apt	rar	-	rar	-	-	-	cli	1	2	Compresor RAR
+apt	realvnc-vnc-server	tigervnc	-	-	-	-	net	8	2	Servidor VNC
+apt	reaver	-	reaver	-	-	-	sec	2	3	Auditoría WPA
+apt	reprepro	reprepro	-	-	-	-	sys	3	3	Repositorios Debian
+apt	ripgrep	ripgrep	-	-	-	-	cli	3	1	Búsqueda rápida
+apt	rsync	rsync	-	-	-	-	sys	3	0	Sincronización de archivos
+apt	rustc	rust	-	-	-	-	dev	400	1	Lenguaje Rust
+apt	rustdesk	-	rustdesk	-	-	-	net	30	2	Escritorio remoto
+apt	rust-src	rust-src	-	-	-	-	dev	100	2	Fuentes de Rust
+apt	samba	samba	-	-	-	-	net	20	1	Recursos compartidos SMB
+apt	seahorse	seahorse	-	-	-	-	sec	5	2	Gestor de claves
+apt	shellcheck	shellcheck	-	-	-	-	dev	10	1	Linter de scripts shell
+apt	signal-desktop	-	signal-desktop	-	-	-	net	150	1	Mensajería Signal
+apt	slurp	slurp	-	-	-	-	sys	1	2	Selección de regiones Wayland
+apt	smbclient	smbclient	-	-	-	-	net	5	2	Cliente SMB
+apt	speedtest-cli	-	speedtest-cli	-	-	-	net	2	2	Test de velocidad
+apt	spotiflyer	-	spotiflyer	-	-	-	media	10	3	Descarga de Spotify
+apt	spotify-client	spotify	-	-	-	-	media	120	2	Cliente Spotify
+apt	squashfs-tools	squashfs-tools	-	-	-	-	sys	2	1	Imágenes SquashFS
+apt	steam-launcher	steam	-	-	-	-	games	100	2	Plataforma Steam (multilib)
+apt	swaybg	swaybg	-	-	-	-	sys	1	2	Fondo de Wayland
+apt	swayidle	swayidle	-	-	-	-	sys	1	2	Inactividad de Wayland
+apt	swaylock	swaylock	-	-	-	-	sys	2	2	Bloqueo de Wayland
+apt	sweeper	sweeper	-	-	-	-	sys	2	2	Limpieza KDE
+apt	swig	swig	-	-	-	-	dev	5	2	Generador de interfaces
+apt	synaptic	-	-	-	-	-	sys	1	3	Frontend de apt (no aplica en Arch)
+apt	teamviewer	-	teamviewer	-	-	-	net	80	2	Escritorio remoto
+apt	tesseract-ocr-spa	tesseract-ocr-spa	-	-	-	-	office	15	2	OCR en español
+apt	texlive-fonts-extra	texlive-fontsextra	-	-	-	-	docs	300	3	Tipografías LaTeX
+apt	texlive-latex-extra	texlive-latexextra	-	-	-	-	docs	250	2	Paquetes LaTeX
+apt	texlive-luatex	texlive-core	-	-	-	-	docs	150	2	LuaTeX
+apt	texlive-xetex	texlive-core	-	-	-	-	docs	100	2	XeTeX
+apt	timeshift	-	timeshift	-	-	-	sys	20	2	Copias de seguridad del sistema
+apt	timidity	timidity++	-	-	-	-	media	5	3	Sintetizador MIDI
+apt	topgrade	-	topgrade	-	-	-	sys	5	2	Actualizador unificado
+apt	torbrowser-launcher	-	torbrowser-launcher	-	-	-	net	15	2	Navegador Tor
+apt	ttf-mscorefonts-installer	-	ttf-ms-fonts	-	-	-	theme	30	2	Tipografías de Microsoft
+apt	u-boot-tools	uboot-tools	-	-	-	-	dev	5	2	Herramientas U-Boot
+apt	unar	-	unar	-	-	-	cli	2	2	Descompresor universal
+apt	unrar	-	unrar	-	-	-	cli	2	2	Descompresor RAR
+apt	unzip	unzip	-	-	-	-	cli	1	0	Descompresor ZIP
+apt	vagrant	-	vagrant	-	-	-	virt	100	3	Entornos de desarrollo
+apt	variety	-	variety	-	-	-	theme	10	2	Gestor de fondos de pantalla
+apt	vboot-utils	vboot-utils	-	-	-	-	sys	2	2	Utilidades verified boot
+apt	virt-manager	virt-manager	-	-	-	-	virt	30	2	Gestor de VMs
+apt	virtualbox	virtualbox	-	-	-	-	virt	150	2	VirtualBox
+apt	virtualbox-ext-pack	-	virtualbox-ext-oracle	-	-	-	virt	30	3	Extensiones de VirtualBox
+apt	vlc	vlc	-	-	-	-	media	80	1	Reproductor multimedia
+apt	w3m	w3m	-	-	-	-	net	3	2	Navegador de texto
+apt	warp-terminal	-	warp-terminal	-	-	-	cli	40	2	Terminal moderna
+apt	waydroid	-	waydroid	-	-	-	virt	40	2	Android en Wayland
+apt	webhttrack	httrack	-	-	-	-	net	5	2	Copia de sitios web
+apt	weylus	-	weylus	-	-	-	net	10	3	Control remoto por tableta
+apt	wget	wget	-	-	-	-	net	1	0	Descargas HTTP
+apt	wifite	-	wifite	-	-	-	sec	2	3	Auditoría Wi-Fi
+apt	windscribe	-	windscribe-bin	-	-	-	net	20	2	VPN Windscribe
+apt	winehq-devel	wine	-	-	-	-	virt	200	2	Compatibilidad Windows
+apt	winetricks	-	winetricks	-	-	-	virt	1	2	Configuración de Wine
+apt	wireshark	wireshark-qt	-	-	-	-	net	60	1	Analizador de protocolos
+apt	wl-clipboard	wl-clipboard	-	-	-	-	sys	1	1	Portapapeles Wayland
+apt	wlr-randr	wlr-randr	-	-	-	-	sys	1	2	Pantallas Wayland
+apt	wpa_supplicant	wpa_supplicant	-	-	-	-	net	2	0	Cliente Wi-Fi
+apt	wsdd	-	wsdd	-	-	-	net	1	2	Descubrimiento SMB
+apt	xdg-desktop-portal-wlr	xdg-desktop-portal-wlr	-	-	-	-	sys	2	2	Portales Wayland
+apt	xfce-polkit	-	xfce-polkit	-	-	-	sys	1	2	Política XFCE
+apt	xpdf	xpdf	-	-	-	-	office	10	2	Visor de PDF
+apt	xrdp	xrdp	-	-	-	-	net	8	2	Escritorio remoto RDP
+apt	xvfb	xorg-server-xvfb	-	-	-	-	dev	10	2	Servidor X virtual
+apt	xwayland	xorg-xwayland	-	-	-	-	sys	10	1	Compatibilidad X11 en Wayland
+apt	xz-utils	xz	-	-	-	-	cli	2	0	Compresión XZ
+apt	yelp-tools	yelp	-	-	-	-	docs	5	2	Visor de ayuda GNOME
+apt	zandronum	-	zandronum	-	-	-	games	20	3	Doom multiplayer
+apt	zerofree	zerofree	-	-	-	-	sys	1	2	Optimización de imágenes
+apt	zoom	-	zoom	-	-	-	net	100	1	Videoconferencia Zoom
+apt	zstd	zstd	-	-	-	-	cli	3	0	Compresión Zstandard
+apt	zsync	-	zsync	-	-	-	net	1	2	Descarga incremental
+snap	firefox	firefox	-	-	-	-	net	200	0	Navegador Firefox
+snap	thunderbird	thunderbird	-	-	-	-	net	200	1	Cliente de correo
+snap	telegram-desktop	telegram-desktop	-	-	-	-	net	120	2	Mensajería Telegram
+snap	ncspot	-	ncspot	-	-	-	media	5	2	Cliente Spotify en terminal
+snap	ffmpeg-2404	ffmpeg	-	-	-	-	media	40	1	Ya cubierto por apt/ffmpeg
+snap	distrobuilder	-	distrobuilder	-	-	-	virt	20	3	Imágenes LXD
+snap	mirrorselect	-	-	-	-	-	sys	1	3	Específico de Snap
+snap	canonical-livepatch	-	-	-	-	-	sys	1	3	Específico de Ubuntu
+snap	gnome-42-2204	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+snap	gnome-46-2404	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+snap	gnome-core26	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+snap	gtk-common-themes	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+snap	kf6-core24	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+snap	mesa-2404	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	mesa-2604	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	core	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	core22	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	core24	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	core26	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	bare	-	-	-	-	-	sys	1	3	Base de Snap (no instalar en Arch)
+snap	snapd	-	-	-	-	-	sys	1	3	No instalar en Arch
+snap	snap-store	-	-	-	-	-	sys	1	3	Específico de Ubuntu
+snap	snapd-desktop-integration	-	-	-	-	-	sys	1	3	Específico de Ubuntu
+snap	firmware-updater	-	-	-	-	-	sys	1	3	Específico de Ubuntu
+snap	lxqt-support-core24	-	-	-	-	-	theme	1	3	Base de Snap (no instalar en Arch)
+flatpak	com.dosbox_x.DOSBox-X	-	-	com.dosbox_x.DOSBox-X	-	-	games	40	3	Emulador DOS (Flathub)
+flatpak	com.github.Matoking.protontricks	-	-	com.github.Matoking.protontricks	-	-	games	10	3	Protontricks
+flatpak	com.github.PintaProject.Pinta	-	-	com.github.PintaProject.Pinta	-	-	gfx	30	2	Editor de imágenes
+flatpak	com.github.tchx84.Flatseal	-	-	com.github.tchx84.Flatseal	-	-	sys	2	2	Permisos de Flatpak
+flatpak	com.github.vkohaupt.vokoscreenNG	-	-	com.github.vkohaupt.vokoscreenNG	-	-	media	30	2	Grabador de pantalla
+flatpak	com.heroicgameslauncher.hgl	-	-	com.heroicgameslauncher.hgl	-	-	games	120	3	Heroic Games Launcher
+flatpak	com.rafaelmardojai.Blanket	-	-	com.rafaelmardojai.Blanket	-	-	media	5	3	Sonido ambiental
+flatpak	com.stremio.Stremio	-	-	com.stremio.Stremio	-	-	media	60	2	Centro multimedia
+flatpak	com.usebottles.bottles	-	-	com.usebottles.bottles	-	-	games	150	3	Contenedores Wine
+flatpak	eu.scarpetta.PDFMixTool	-	-	eu.scarpetta.PDFMixTool	-	-	office	5	2	Mezcla de PDF
+flatpak	im.pidgin.Pidgin	pidgin	-	im.pidgin.Pidgin	-	-	net	20	2	Mensajería Pidgin
+flatpak	info.urbanterror.UrbanTerror	-	-	info.urbanterror.UrbanTerror	-	-	games	500	3	Urban Terror
+flatpak	io.github.Faugus.faugus-launcher	-	-	io.github.Faugus.faugus-launcher	-	-	games	50	3	Lanzador de juegos
+flatpak	io.github.aandrew_me.ytdn	-	-	io.github.aandrew_me.ytdn	-	-	net	20	2	Descargador de vídeo
+flatpak	io.github.debasish_patra_1987.linuxthemestore	-	-	io.github.debasish_patra_1987.linuxthemestore	-	-	theme	5	3	Tiendas de temas
+flatpak	io.github.fastrizwaan.WineCharm	-	-	io.github.fastrizwaan.WineCharm	-	-	games	50	3	Instalador de Wine
+flatpak	io.github.fastrizwaan.WineZGUI	-	-	io.github.fastrizwaan.WineZGUI	-	-	games	50	3	GUI de Wine
+flatpak	io.github.flattool.Warehouse	-	-	io.github.flattool.Warehouse	-	-	sys	10	2	Gestor de Flatpaks
+flatpak	io.github.giantpinkrobots.flatsweep	-	-	io.github.giantpinkrobots.flatsweep	-	-	sys	2	2	Limpieza de Flatpak
+flatpak	io.github.intoolswetrust.JSignPdf	-	-	io.github.intoolswetrust.JSignPdf	-	-	office	30	2	Firma de PDF
+flatpak	io.github.lavenderdotpet.LibreQuake	-	-	io.github.lavenderdotpet.LibreQuake	-	-	games	80	3	Quake libre
+flatpak	io.github.vikdevelop.SaveDesktop	-	-	io.github.vikdevelop.SaveDesktop	-	-	sys	5	2	Copia de configuración
+flatpak	io.gitlab.adhami3310.Impression	-	-	io.gitlab.adhami3310.Impression	-	-	gfx	20	2	Editor de imágenes
+flatpak	me.sanchezrodriguez.passes	-	-	me.sanchezrodriguez.passes	-	-	office	5	2	Gestor de contraseñas
+flatpak	net._86box._86Box	-	-	net._86box._86Box	-	-	games	30	3	Emulador de PC antiguo
+flatpak	net.cubers.assault.AssaultCube	-	-	net.cubers.assault.AssaultCube	-	-	games	100	3	AssaultCube
+flatpak	net.davidotek.pupgui2	-	-	net.davidotek.pupgui2	-	-	games	10	3	ProtonUp-Qt
+flatpak	net.lutris.Lutris	-	lutris	net.lutris.Lutris	-	-	games	100	2	Plataforma de juegos
+flatpak	net.waterfox.waterfox	-	-	net.waterfox.waterfox	-	-	net	200	2	Navegador Waterfox
+flatpak	org.DolphinEmu.dolphin-emu	-	-	org.DolphinEmu.dolphin-emu	-	-	games	100	3	Emulador GameCube/Wii
+flatpak	org.alienarena.alienarena	-	-	org.alienarena.alienarena	-	-	games	200	3	Alien Arena
+flatpak	org.audacityteam.Audacity	audacity	-	org.audacityteam.Audacity	-	-	media	50	1	Editor de audio
+flatpak	org.fedoraproject.MediaWriter	-	-	org.fedoraproject.MediaWriter	-	-	sys	60	2	Creación de USBs
+flatpak	org.freeciv.qt	-	-	org.freeciv.qt	-	-	games	50	3	Freeciv
+flatpak	org.gnome.Epiphany	epiphany	-	org.gnome.Epiphany	-	-	net	30	2	Navegador GNOME Web
+flatpak	org.gnome.NetworkDisplays	-	-	org.gnome.NetworkDisplays	-	-	net	5	2	VNC/RDP de GNOME
+flatpak	org.gnome.Snapshot	-	-	org.gnome.Snapshot	-	-	gfx	10	2	Cámara
+flatpak	org.gnome.Weather	gnome-weather	-	org.gnome.Weather	-	-	sys	10	3	Weather
+flatpak	org.jdownloader.JDownloader	-	-	org.jdownloader.JDownloader	-	-	net	80	2	Gestor de descargas
+flatpak	org.kde.kclock	-	-	org.kde.kclock	-	-	sys	5	2	Reloj
+flatpak	org.kde.kdenlive	kdenlive	-	org.kde.kdenlive	-	-	media	150	2	Editor de vídeo
+flatpak	org.kde.ktorrent	ktorrent	-	org.kde.ktorrent	-	-	net	15	2	Cliente BitTorrent
+flatpak	org.kde.okular	okular	-	org.kde.okular	-	-	office	30	1	Visor de documentos
+flatpak	org.libretro.RetroArch	retroarch	-	org.libretro.RetroArch	-	-	games	50	2	Emulador multiplataforma
+flatpak	org.nickvision.tubeconverter	-	-	org.nickvision.tubeconverter	-	-	net	20	2	Parabolic
+flatpak	org.openshot.OpenShot	openshot	-	org.openshot.OpenShot	-	-	media	200	2	Editor de vídeo
+flatpak	org.ppsspp.PPSSPP	-	-	org.ppsspp.PPSSPP	-	-	games	40	3	Emulador PSP
+flatpak	org.shotcut.Shotcut	shotcut	-	org.shotcut.Shotcut	-	-	media	120	2	Editor de vídeo
+flatpak	org.upscayl.Upscayl	-	-	org.upscayl.Upscayl	-	-	gfx	80	3	Escalado de imágenes con IA
+flatpak	org.xonotic.Xonotic	-	-	org.xonotic.Xonotic	-	-	games	300	3	Xonotic
+flatpak	org.yamagi.YamagiQ2	-	-	org.yamagi.YamagiQ2	-	-	games	20	3	Quake II
+flatpak	rs.ruffle.Ruffle	-	-	rs.ruffle.Ruffle	-	-	net	40	2	Reproductor Flash (Ruffle)
+flatpak	su.xash.Engine.Compat.i386	-	-	su.xash.Engine.Compat.i386	-	-	games	100	3	Compatibilidad i386
+flatpak	tv.kodi.Kodi	kodi	-	tv.kodi.Kodi	-	-	media	100	1	Centro multimedia Kodi
+brew	aider	-	aider	-	aider-chat	-	dev	10	2	Asistente de código IA
+brew	clamz	-	clamz	-	-	-	net	2	3	Descarga de Amazon MP3
+brew	gamdl	-	gamdl	-	gamdl	-	media	5	3	Descarga de música
+brew	game-music-emu	libgme	-	-	-	-	media	5	2	Emulación de música de juegos
+brew	hello	hello	-	-	-	-	cli	1	3	GNU Hello
+brew	ikea-availability-checker	-	-	-	ikea-availability-checker	-	net	1	3	Comprobación de stock IKEA
+brew	ketch	-	ketch	-	-	-	media	10	3	Radio por Internet
+brew	linecast	-	linecast-bin	-	-	-	net	40	3	Streaming de audio
+brew	lux	-	lux	-	-	-	sys	1	2	Control de brillo
+brew	psutils	psutils	-	-	-	-	docs	2	2	Utilidades PostScript
+brew	scdl	-	scdl	-	scdl	-	media	2	3	Descarga de SoundCloud
+brew	starksv/msdl/msdl-cli	-	msdl-cli	-	-	-	media	5	3	Descarga de música
+brew	streamrip	-	streamrip	-	streamrip	-	media	5	3	Descarga de música
+brew	theharvester	-	theharvester	-	-	-	sec	5	3	Reconocimiento OSINT
+pipx	calcure	-	-	-	calcure	-	cli	2	2	Calendario en terminal
+pipx	ddgs	-	-	-	ddgs	-	net	2	2	Búsqueda DuckDuckGo
+pipx	gallery-dl	-	gallery-dl	-	gallery-dl	-	net	5	2	Descarga de galerías
+pipx	internetarchive	-	-	-	internetarchive	-	net	5	3	Archivo Internet
+pipx	onionsearch	-	-	-	onionsearch	-	sec	2	3	Búsqueda Tor
+pipx	pdf2docx	-	-	-	pdf2docx	-	office	10	2	PDF a DOCX
+pipx	sherlock-project	-	sherlock	-	sherlock-project	-	sec	2	3	OSINT de usuarios
+pipx	spotdl	-	spotdl	-	spotdl	-	media	10	2	Descarga de Spotify
+pipx	svtplay-dl	-	-	-	svtplay-dl	-	media	5	3	Descarga SVT Play
+pipx	twitch-dl	-	-	-	twitch-dl	-	media	3	3	Descarga de Twitch
+pipx	visidata	-	visidata	-	visidata	-	cli	5	2	Exploración de datos
+pipx	youtube-dl	-	youtube-dl	-	youtube-dl	-	net	5	2	Descarga de vídeos
+pipx	yt-dlp	yt-dlp	-	-	yt-dlp	-	net	5	1	Descarga de vídeos
+cargo	cargo-cache	-	cargo-cache	-	-	cargo-cache	dev	2	2	Limpieza de caché Cargo
+cargo	cargo-install-update	-	cargo-update	-	-	cargo-update	dev	5	2	Actualización de binarios Cargo
+cargo	doxx	-	doxx	-	-	doxx	dev	2	3	Documentación de proyectos
+cargo	pdf-sign	-	-	-	-	pdf-sign	office	10	2	Firma de PDF
+cargo	rustic-reader	-	rustic-reader	-	-	rustic-reader	cli	3	3	Lector de noticias
+cargo	wisodown	-	wisodown	-	-	wisodown	net	5	2	Descargador (proyecto propio)
