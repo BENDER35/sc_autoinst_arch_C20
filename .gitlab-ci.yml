@@ -22,5 +22,5 @@ mirror_to_github:
     - export SSH_KEY_FILE="$HOME/.ssh/id_ed25519"
     - export MIRROR_SOURCE="$CI_PROJECT_DIR"
     - export MIRROR_TARGET="git@github.com:BENDER35/sc_autoinst_arch_C20.git"
-    - export MIRROR_MESSAGE="chore(mirror): sincronización desde GitLab [skip mirror]"
+    - 'export MIRROR_MESSAGE="chore(mirror): sincronización desde GitLab [skip mirror]"'
     - bash scripts/mirror.sh main
