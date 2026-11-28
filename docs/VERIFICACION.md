@@ -23,6 +23,6 @@ Registro de comprobaciones del mirror automático GitHub ↔ GitLab.
 
 | Dirección | Estado |
 |---|---|
-| GitHub → GitLab | pendiente de verificación |
+| GitHub → GitLab | verificado: commit 3a4af3fb en GitLab |
 | GitLab → GitHub | pendiente de verificación |
 | Anti-bucle | pendiente de verificación |
