@@ -1,0 +1,56 @@
+# sc_autoinst_arch_C20
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+instalación automática, en Arch Linux y Manjaro, del software que estaba instalado en esti equipo (Ubuntu 26.04 con XFCE). l’ script ye independiente del entorno de escritorio: funciona igual con GNOME, KDE Plasma, XFCE, LXQt, i3, sway, Hyprland o sin escritorio.
+
+## Ficheros principales
+
+- `arch-autoinstall.sh`
+- `inventory/generate-inventory.sh`
+- `scripts/mirror.sh`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_arch_C20.git
+cd sc_autoinst_arch_C20
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_arch_C20.git
+cd sc_autoinst_arch_C20
+./arch-autoinstall.sh --plan-only --report plan.json
+./arch-autoinstall.sh --dry-run
+sudo ./arch-autoinstall.sh --yes
+sudo ./arch-autoinstall.sh --root /mnt --yes
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/sc_autoinst_arch_C20`
+- GitLab: `BENDER_5000/sc_autoinst_arch_C20`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.
