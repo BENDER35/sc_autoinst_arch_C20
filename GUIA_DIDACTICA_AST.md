@@ -64,3 +64,9 @@ sudo ./arch-autoinstall.sh --root /mnt --yes
 - **dry-run**: simulación que nun cambia nada.
 
 Pa más contestu: Instalación automática, en Arch Linux y Manjaro, del software que estaba instalado en este equipo (Ubuntu 26.04 con XFCE). El script es independiente del entorno de escritorio: funciona igual con GNOME, KDE Plasma, XFCE, LXQt, i3, sway, Hyprland o sin escritorio..
+
+## Apéndiz: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaya dende la distro Ubuntu.
+2. Pa sincronizar espeyos dende PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y executa’l `.ps1` correspondiente en `scripts/`.
+3. Comprueba’l resultáu con `git status` y `git ls-remote` en dambes plataformes.
