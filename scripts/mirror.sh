@@ -1,95 +1,98 @@
 #!/usr/bin/env bash
-# mirror.sh — sincroniza el contenido de un repositorio a otro sin bucles infinitos.
-#
+# Espejo seguro GitHub <-> GitLab (bidireccional, sin --force).
 # Uso:
-#   MIRROR_SOURCE=<dir|url> MIRROR_TARGET=<url> scripts/mirror.sh [rama]
-#
-# También acepta argumentos posicionales:
-#   scripts/mirror.sh <origen> <destino> [rama]
-#
-# El destino puede ser una URL HTTPS con token o una URL SSH con deploy key.
-# La url del destino NUNCA se imprime.
+#   GITLAB_TOKEN=xxx bash scripts/mirror.sh --to gitlab [--verify]
+#   GH_TOKEN=xxx     bash scripts/mirror.sh --to github [--verify]
+# Acepta tambien GITLAB_MIRROR_TOKEN / GL_TOKEN y GITHUB_TOKEN / GH_PAT.
+# Si una referencia divergio, se niega a sobrescribirla y avisa.
+# Los commits con [mirror-skip] no se replican.
+set -euo pipefail
+if ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then cd "$ROOT"; fi
 
-set -Eeuo pipefail
-IFS=$'\n\t'
+TARGET=""; VERIFY=0
+usage(){ cat <<'EOF'
+Uso: mirror.sh --to github|gitlab [--verify] [--help]
+  --to github   Empuja desde el repositorio actual hacia GitHub (GH_TOKEN).
+  --to gitlab   Empuja desde el repositorio actual hacia GitLab (GITLAB_TOKEN).
+  --verify      Solo compara SHA de ramas/etiquetas; no escribe nada.
+EOF
+}
+while [[ $# -gt 0 ]]; do case "$1" in
+  --to) TARGET="${2:-}"; shift 2;;
+  --verify) VERIFY=1; shift;;
+  --help|-h) usage; exit 0;;
+  *) echo "[error] opcion desconocida: $1" >&2; usage; exit 2;;
+esac; done
 
-if [[ -n "${MIRROR_SOURCE:-}" ]]; then
-  # En CI se usan variables de entorno y el primer argumento es la rama.
-  SOURCE="$MIRROR_SOURCE"
-  TARGET="${MIRROR_TARGET:-}"
-  BRANCH="${1:-${MIRROR_BRANCH:-main}}"
-else
-  SOURCE="${1:-}"
-  TARGET="${2:-${MIRROR_TARGET:-}}"
-  BRANCH="${3:-${MIRROR_BRANCH:-main}}"
+pick_token(){ local v; for v in "$@"; do if [[ -n "${!v:-}" ]]; then printf '%s' "${!v}"; return 0; fi; done; return 1; }
+repo_name_from_origin(){
+  local url; url="$(git remote get-url origin 2>/dev/null || true)"
+  url="${url%.git}"; url="${url#https://}"; url="${url#http://}"
+  url="${url#*git@github.com[:/]}"; url="${url#*git@gitlab.com[:/]}"
+  url="${url#*@github.com/}"; url="${url#*@gitlab.com/}"
+  printf '%s' "$(basename "$url")"
+}
+case "$TARGET" in
+  gitlab)
+    TOKEN="$(pick_token GITLAB_TOKEN GITLAB_MIRROR_TOKEN GL_TOKEN)" || { echo "[error] Define GITLAB_TOKEN (secreto en GitHub) con write_repository" >&2; exit 1; }
+    NAME="${GITLAB_REPO_NAME:-$(repo_name_from_origin)}"
+    REMOTE_DISPLAY="https://gitlab.com/BENDER_5000/${NAME}.git"
+    REMOTE="https://oauth2:${TOKEN}@gitlab.com/BENDER_5000/${NAME}.git";;
+  github)
+    TOKEN="$(pick_token GH_TOKEN GITHUB_TOKEN GH_PAT)" || { echo "[error] Define GH_TOKEN (variable CI/CD en GitLab) con scope repo" >&2; exit 1; }
+    NAME="${GITHUB_REPO_NAME:-$(repo_name_from_origin)}"
+    REMOTE_DISPLAY="https://github.com/BENDER35/${NAME}.git"
+    REMOTE="https://x-access-token:${TOKEN}@github.com/BENDER35/${NAME}.git";;
+  *) usage; exit 2;;
+esac
+unset TOKEN
+export GIT_TERMINAL_PROMPT=0
+# Credenciales embebidas en la URL destino (funciona en GitHub Actions y GitLab CI;
+# el token queda enmascarado en los logs de ambos). Nunca se imprime $REMOTE, solo $REMOTE_DISPLAY.
+g(){ git -c credential.helper= "$@"; }
+printf '[info] destino: %s\n' "$REMOTE_DISPLAY"
+g fetch --quiet --prune origin '+refs/heads/*:refs/remotes/source/*' '+refs/tags/*:refs/tags/*'
+if ! g fetch --quiet --prune --no-tags "$REMOTE" '+refs/heads/*:refs/remotes/target/*'; then
+  echo "[error] no se pudo leer el destino $REMOTE_DISPLAY (token invalido o sin permiso write_repository)" >&2; exit 1
+fi
+ref_has_marker(){ local msg; msg="$(git log -1 --format=%B "$1" 2>/dev/null || true)"; [[ "$msg" == *'[mirror-skip]'* ]]; }
+
+if [[ $VERIFY -eq 1 ]]; then
+  mismatches=0
+  while IFS= read -r ref; do
+    branch="${ref#refs/remotes/source/}"; src_sha="$(git rev-parse "$ref")"
+    if git show-ref --verify --quiet "refs/remotes/target/$branch"; then
+      dst_sha="$(git rev-parse "refs/remotes/target/$branch")"
+      if [[ "$src_sha" == "$dst_sha" ]]; then printf '[ok]   rama %s (%s)\n' "$branch" "${src_sha:0:8}"
+      else printf '[FAIL] rama %s: origen %s / destino %s\n' "$branch" "${src_sha:0:8}" "${dst_sha:0:8}"; mismatches=$((mismatches+1)); fi
+    else printf '[FAIL] rama %s no existe en el destino\n' "$branch"; mismatches=$((mismatches+1)); fi
+  done < <(git for-each-ref --format='%(refname)' refs/remotes/source/)
+  [[ $mismatches -eq 0 ]] && printf '[ok] espejo sincronizado hacia %s\n' "$TARGET" || { echo "[error] $mismatches referencia(s) desincronizada(s)" >&2; exit 1; }
+  exit 0
 fi
 
-die() { printf '[mirror:ERROR] %s\n' "$*" >&2; exit 1; }
-log() { printf '[mirror] %s\n' "$*"; }
-
-[[ -n "$SOURCE" ]] || die "Falta el origen (MIRROR_SOURCE)"
-[[ -n "$TARGET" ]] || die "Falta el destino (MIRROR_TARGET)"
-command -v git >/dev/null || die "git no está instalado"
-command -v diff >/dev/null || die "diff no está instalado"
-command -v tar >/dev/null || die "tar no está instalado"
-
-if [[ -n "${SSH_KEY_FILE:-}" ]]; then
-  [[ -f "$SSH_KEY_FILE" ]] || die "No existe la clave SSH: $SSH_KEY_FILE"
-  chmod 600 "$SSH_KEY_FILE"
-  export GIT_SSH_COMMAND="ssh -i $SSH_KEY_FILE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-fi
-
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/mirror.XXXXXX")"
-trap 'rm -rf "$WORK"' EXIT
-
-# 1. Obtener el árbol de origen (sin .git).
-mkdir -p "$WORK/src" "$WORK/dst"
-if [[ -d "$SOURCE" ]]; then
-  log "Origen local: $SOURCE"
-  tar -C "$SOURCE" --exclude=.git -cf - . | tar -C "$WORK/src" -xf -
-else
-  log "Clonando origen remoto..."
-  git clone --quiet --depth 1 --branch "$BRANCH" "$SOURCE" "$WORK/clone" || die "No se pudo clonar el origen"
-  tar -C "$WORK/clone" --exclude=.git -cf - . | tar -C "$WORK/src" -xf -
-  rm -rf "$WORK/clone"
-fi
-rm -rf "$WORK/src/.git"
-
-# 2. Obtener el destino.
-log "Clonando destino (rama $BRANCH)..."
-if ! git clone --quiet --depth 1 --branch "$BRANCH" "$TARGET" "$WORK/dst" 2>"$WORK/clone.err"; then
-  # Repositorio vacío o rama aún no creada.
-  if git ls-remote --heads "$TARGET" 2>/dev/null | grep -q "refs/heads/$BRANCH"; then
-    cat "$WORK/clone.err" >&2
-    die "No se pudo clonar el destino"
+status=0
+while IFS= read -r ref; do
+  branch="${ref#refs/remotes/source/}"; src_sha="$(git rev-parse "$ref")"
+  if ref_has_marker "$src_sha"; then printf '[skip] %s contiene [mirror-skip]\n' "$branch"; continue; fi
+  if git show-ref --verify --quiet "refs/remotes/target/$branch"; then
+    dst_sha="$(git rev-parse "refs/remotes/target/$branch")"
+    if [[ "$src_sha" == "$dst_sha" ]]; then printf '[skip] %s ya sincronizada\n' "$branch"; continue; fi
+    if ! git merge-base --is-ancestor "$dst_sha" "$src_sha"; then
+      printf '[error] %s divergio; se rechaza force-push. Resolver manualmente.\n' "$branch" >&2; status=1; continue
+    fi
   fi
-  rm -rf "$WORK/dst"
-  git init --quiet -b "$BRANCH" "$WORK/dst"
-  git -C "$WORK/dst" remote add origin "$TARGET"
-  log "Destino vacío: inicializando rama $BRANCH"
-fi
+  printf '[push] rama %s -> %s\n' "$branch" "$TARGET"
+  g push --quiet "$REMOTE" "$ref:refs/heads/$branch"
+done < <(git for-each-ref --format='%(refname)' refs/remotes/source/)
 
-# 3. Comparar. Si es idéntico, no hacemos nada: esto corta el bucle de espejo.
-if diff -qr --exclude=.git "$WORK/src" "$WORK/dst" >/dev/null 2>&1; then
-  log "Sin diferencias: repositorios ya sincronizados."
-  exit 0
-fi
+while IFS= read -r ref; do
+  tag="${ref#refs/tags/}"; src_sha="$(git rev-parse "$ref")"
+  dst_sha="$(g ls-remote --tags "$REMOTE" "refs/tags/$tag" | awk '{print $1}' | head -n1 || true)"
+  if [[ "$src_sha" == "$dst_sha" ]]; then printf '[skip] etiqueta %s ya sincronizada\n' "$tag"; continue; fi
+  if [[ -n "$dst_sha" ]]; then printf '[error] la etiqueta %s ya existe con otro SHA; no se sobrescribe.\n' "$tag" >&2; status=1; continue; fi
+  printf '[push] etiqueta %s -> %s\n' "$tag" "$TARGET"; g push --quiet "$REMOTE" "$ref:refs/tags/$tag"
+done < <(git for-each-ref --format='%(refname)' refs/tags/)
 
-# 4. Reemplazar el árbol de destino por el de origen (y confirmar que hay cambios).
-#    Se conserva .git para no perder el historial del destino.
-find "$WORK/dst" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-tar -C "$WORK/src" --exclude=.git -cf - . | tar -C "$WORK/dst" -xf -
-
-git -C "$WORK/dst" config user.name "mirror-bot"
-git -C "$WORK/dst" config user.email "mirror-bot@users.noreply.github.com"
-git -C "$WORK/dst" add -A
-if git -C "$WORK/dst" diff --cached --quiet; then
-  log "Los archivos eran iguales tras normalizar: nada que hacer."
-  exit 0
-fi
-
-MSG="${MIRROR_MESSAGE:-chore(mirror): sincronización automática [skip mirror]}"
-git -C "$WORK/dst" commit -q -m "$MSG"
-log "Push de 1 commit a la rama $BRANCH..."
-git -C "$WORK/dst" push --quiet origin "HEAD:$BRANCH" || die "Falló el push al destino"
-log "Sincronización completada."
+[[ $status -eq 0 ]] && printf '[ok] espejo hacia %s actualizado\n' "$TARGET" || echo "[error] el espejo hacia $TARGET termino con incidencias" >&2
+exit $status
